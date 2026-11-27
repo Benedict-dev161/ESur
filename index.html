@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday, Eisha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0c1633;
+        --navy: #142350;
+        --navy2: #1d2f68;
+        --paper: #fffdf7;
+        --butter: #ffd86b;
+        --coral: #ff8a73;
+        --mist: #c9d4f5;
+        --hand: "Caveat", "Segoe Script", cursive;
+        --body: "Nunito", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+      }
+      body {
+        background: radial-gradient(
+            ellipse at 50% 0,
+            var(--navy2),
+            var(--ink) 70%
+          )
+          fixed;
+        color: var(--paper);
+        font-family: var(--body);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      #stars {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      #stars i {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #fff;
+        opacity: 0.5;
+        animation: tw 3s ease-in-out infinite;
+      }
+      @keyframes tw {
+        50% {
+          opacity: 0.1;
+          transform: scale(0.6);
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+      }
+      section {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+      }
+      .hero h1 {
+        font-family: var(--hand);
+        font-weight: 700;
+        font-size: clamp(3.2rem, 15vw, 7rem);
+        line-height: 1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 0.3em;
+      }
+      .hero h1 .w {
+        display: inline-block;
+        overflow: hidden;
+        padding: 0.1em 0.05em;
+      }
+      .hero h1 .w span {
+        display: inline-block;
+      }
+      .hero h1 .name {
+        color: var(--butter);
+        transform: rotate(-3deg);
+      }
+      .date {
+        font-family: var(--hand);
+        font-size: 1.7rem;
+        background: var(--butter);
+        color: var(--ink);
+        padding: 2px 18px;
+        transform: rotate(2deg);
+        border-radius: 4px;
+      }
+      .sub {
+        max-width: 34ch;
+        color: var(--mist);
+      }
+      .hint {
+        font-family: var(--hand);
+        font-size: 1.5rem;
+        color: var(--coral);
+      }
+      .moment {
+        padding: 70px 0 40px;
+        position: relative;
+      }
+      .moment h2 {
+        font-family: var(--hand);
+        font-size: clamp(2.2rem, 9vw, 3.4rem);
+        line-height: 1.1;
+        margin: 6px 0 10px;
+      }
+      .tag {
+        display: inline-block;
+        font-family: var(--hand);
+        font-size: 1.4rem;
+        background: var(--coral);
+        color: var(--ink);
+        padding: 0 14px;
+        border-radius: 4px;
+        transform: rotate(-2deg);
+      }
+      .moment p {
+        color: #e6ebff;
+        max-width: 60ch;
+      }
+      .rail {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 0;
+      }
+      .line {
+        position: absolute;
+        left: -2px;
+        top: 0;
+        bottom: 0;
+        border-left: 3px dashed rgba(255, 216, 107, 0.55);
+        transform-origin: top;
+      }
+      .wrap {
+        padding-left: 26px;
+        position: relative;
+      }
+      .wrap::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 82px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--butter);
+        box-shadow: 0 0 0 5px rgba(255, 216, 107, 0.25);
+      }
+      .pol {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 22px 16px;
+        margin-top: 28px;
+      }
+      .card {
+        background: var(--paper);
+        color: var(--ink);
+        padding: 10px 10px 12px;
+        border-radius: 3px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        position: relative;
+        cursor: pointer;
+        will-change: transform;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        width: 70px;
+        height: 22px;
+        margin-left: -35px;
+        background: rgba(255, 216, 107, 0.85);
+        transform: rotate(-4deg);
+      }
+      .card .m {
+        aspect-ratio: 4/5;
+        background: var(--mist);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: var(--hand);
+        font-size: 1.2rem;
+        color: var(--navy);
+      }
+      .card .m img,
+      .card .m video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .card figcaption {
+        font-family: var(--hand);
+        font-size: 1.3rem;
+        text-align: center;
+        margin-top: 6px;
+        line-height: 1.2;
+      }
+      .card.wide {
+        grid-column: 1/-1;
+      }
+      .card.wide .m {
+        aspect-ratio: 16/10;
+      }
+      .letter {
+        padding: 90px 0 120px;
+      }
+      .paper {
+        background: var(--paper);
+        color: var(--ink);
+        padding: 36px 26px;
+        border-radius: 4px;
+        transform: rotate(-1deg);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+        background-image: repeating-linear-gradient(
+          transparent 0 33px,
+          #dfe6fb 33px 34px
+        );
+      }
+      .paper h2 {
+        font-family: var(--hand);
+        font-size: 2.6rem;
+        margin-bottom: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.25em;
+      }
+      .paper h2 span {
+        display: inline-block;
+      }
+      .paper p {
+        margin-bottom: 16px;
+        font-size: 1.05rem;
+      }
+      .paper .big {
+        font-family: var(--hand);
+        font-size: clamp(2rem, 9vw, 3rem);
+        line-height: 1.15;
+        color: var(--navy);
+        margin-top: 26px;
+      }
+      .paper .big em {
+        font-style: normal;
+        background: var(--butter);
+        padding: 0 8px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--butter);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stars" aria-hidden="true"></div>
+    <main>
+      <section class="hero">
+        <h1 id="title">
+          <span class="w"><span>Selamat</span></span>
+          <span class="w"><span>Ulang</span></span>
+          <span class="w"><span>Tahun,</span></span>
+          <span class="w name"><span>Eisha!</span></span>
+        </h1>
+        <div class="date hero-in">28 November 2026</div>
+        <!-- <p class="sub hero-in">
+          Ada beberapa kenangan kecil dari kita, yang kakak simpan di sini buat
+          kamu.
+        </p> -->
+        <!-- <div class="hint hero-in">scroll pelan-pelan ya ↓</div> -->
+      </section>
+
+      <section id="moments"></section>
+
+      <section class="letter">
+        <div class="paper" id="letter">
+          <h2 id="ltitle">
+            <span>Buat</span> <span>kamu,</span> <span>Eisha</span>
+          </h2>
+          <p class="lp">Semoga yang terbaik untuk setahun ke depan ya.</p>
+          <p class="lp">
+            Semangat untuk EAS dan ujian SKD-nya, kalau kamu memang benar-benar
+            mau lanjutin.
+          </p>
+          <p class="lp">
+            Tuhan tahu apa yang terbaik untukmu dan pasti mempersiapkan yang
+            terbaik buatmu.
+          </p>
+          <p class="lp">
+            Semoga hari-harimu ke depannya penuh dengan hal-hal yang baik.
+          </p>
+          <p class="big lp">Happy Birthday, <em>Eisha the Angel.</em></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+    <script>
+      const MOMENTS = [
+        {
+          date: "24 Oktober 2026",
+          title: "Penanggungan",
+          text: [
+            "Waktu kita berencana hiking bareng, jujur kakak excited banget karena udah lama nggak naik gunung. Penanggungan juga salah satu wishlist kakak, dan nggak disangka kamu yang ngajak. Jadi double excited.",
+            "Yang awalnya partner hiking, mungkin next-nya partner ..... ?",
+            "Di sini juga banyak bikin khawatir: nggak mau makan, jarang istirahat, sampai merosot pas turun (walau sebagian salah kakak, harusnya langsung berhenti pas jalan pulang daripada nawarin satu-satu).",
+          ],
+          media: [
+            ["img", "penanggungan-1.jpg", ""],
+            ["img", "penanggungan-2.jpg", ""],
+            ["img", "penanggungan-3.jpg", ""],
+            ["img", "penanggungan-4.jpg", ""],
+          ],
+        },
+        {
+          date: "29 Oktober 2026",
+          title: "Nonton Laut Bercerita",
+          text: [
+            "Kakak kaget pas kamu ngajak nonton Laut Bercerita. Kamu udah baca novelnya, kakak cuma denger review. Tapi dari awal kakak memang tertarik sama film Indonesia yang menceritakan sejarah, kayak Lubang Buaya, Pengepungan di Bukit Duri, dan lainnya.",
+            "Ada juga momen lucu: layarnya error, dan kamu awalnya ngira itu memang normal karena suasana ceritanya cocok.",
+          ],
+          media: [["video", "laut-bercerita.mp4", "Laut Bercerita", 1]],
+        },
+        {
+          date: "8 November 2026",
+          title: "Nonton Godzilla Minus Zero",
+          text: [
+            "Kita baru dari gereja terus ke GM. Ya, normal activity go on.",
+            "Tapi lucunya, ternyata Edward ada foto banyak pas kita lagi di foodcourt.",
+          ],
+          media: [
+            ["img", "godzilla-1.jpg", ""],
+            ["img", "godzilla-2.jpg", ""],
+            ["img", "godzilla-3.jpg", ""],
+            ["img", "godzilla-4.jpg", ""],
+          ],
+        },
+        {
+          date: "23 November 2026",
+          title: "Main di Playlandia",
+          text: [
+            "Our newest activity! Jujur ini setelah perubahan jadwal kakak yang tiba-tiba, tapi it's so much fun. Bener aja, 1 jam cukup banget karena kita berdua aja.",
+            "Dan di sini our first photobox, yang softfile dan strip-nya di kamu semua 😭 Nggak ada yang buat kakak simpen nih 🥹",
+          ],
+          media: [
+            ["img", "playlandia-1.jpg", ""],
+            ["img", "playlandia-2.jpg", ""],
+            ["img", "playlandia-3.jpg", ""],
+            ["video", "playlandia.mp4", "", 1],
+          ],
+        },
+      ];
+
+      const st = document.getElementById("stars");
+      for (let i = 0; i < 60; i++) {
+        const s = document.createElement("i");
+        s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 3}s`;
+        st.appendChild(s);
+      }
+      const root = document.getElementById("moments");
+      MOMENTS.forEach((m, i) => {
+        const el = document.createElement("div");
+        el.className = "moment";
+        el.innerHTML = `<div class="rail"><div class="line"></div></div><div class="wrap">
+ <span class="tag g-in">${m.date}</span><h2 class="g-in">${m.title}</h2>
+ ${m.text.map((t) => `<p class="g-in">${t}</p>`).join("")}
+ <div class="pol">${m.media
+   .map((x, j) => {
+     const r = ((i + j) % 2 ? 1 : -1) * (1.5 + ((i * 3 + j * 5) % 4));
+     const tag =
+       x[0] === "video"
+         ? `<video controls playsinline preload="metadata"><source src="media/${x[1]}"></video>`
+         : `<img src="media/${x[1]}" alt="${x[2]}" loading="lazy">`;
+     return `<figure class="card ${x[3] ? "wide" : ""}" data-r="${r}" style="transform:rotate(${r}deg)"><div class="m">${tag}</div><figcaption>${x[2]}</figcaption></figure>`;
+   })
+   .join("")}</div></div>`;
+        root.appendChild(el);
+      });
+
+      const ph = (e, n) => {
+        const m = e.closest(".m");
+        m.textContent = "📷 " + n;
+      };
+      document
+        .querySelectorAll(".m img")
+        .forEach((i) => i.addEventListener("error", () => ph(i, i.alt)));
+      document
+        .querySelectorAll(".m source")
+        .forEach((s) =>
+          s.addEventListener("error", () =>
+            ph(s, "video: " + s.getAttribute("src")),
+          ),
+        );
+
+      /* ===== ANIMASI ===== */
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) {
+        gsap.registerPlugin(ScrollTrigger);
+        const lenis = new Lenis({ lerp: 0.1 });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        /* hero: judul per kata, lalu elemen satu per satu */
+        gsap
+          .timeline({ delay: 0.3 })
+          .from("#title .w span", {
+            yPercent: 115,
+            rotate: 6,
+            duration: 0.9,
+            ease: "power4.out",
+            stagger: 0.18,
+          })
+          .from(
+            ".hero-in",
+            {
+              y: 24,
+              opacity: 0,
+              duration: 0.7,
+              ease: "power3.out",
+              stagger: 0.25,
+            },
+            "-=.3",
+          );
+
+        /* timeline: garis tergambar + elemen masuk satu per satu */
+        document.querySelectorAll(".moment").forEach((m) => {
+          gsap.fromTo(
+            m.querySelector(".line"),
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: m,
+                start: "top 70%",
+                end: "bottom 70%",
+                scrub: true,
+              },
+            },
+          );
+          gsap.from(m.querySelectorAll(".g-in"), {
+            y: 36,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            stagger: 0.18,
+            scrollTrigger: { trigger: m, start: "top 75%" },
+          });
+        });
+
+        /* surat: judul per kata, paragraf satu per satu */
+        gsap.from("#ltitle span", {
+          y: 30,
+          opacity: 0,
+          rotate: -4,
+          duration: 0.7,
+          stagger: 0.2,
+          ease: "back.out(2)",
+          scrollTrigger: { trigger: "#letter", start: "top 70%" },
+        });
+        gsap.from(".lp", {
+          y: 24,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.45,
+          ease: "power2.out",
+          scrollTrigger: { trigger: "#letter", start: "top 55%" },
+        });
+
+        /* kartu: Motion untuk masuk + hover */
+        const { animate, inView } = Motion;
+        document.querySelectorAll(".card").forEach((c) => {
+          const r = +c.dataset.r;
+          c.style.opacity = 0;
+          inView(
+            c,
+            () => {
+              animate(
+                c,
+                {
+                  opacity: [0, 1],
+                  y: [60, 0],
+                  rotate: [r * 4, r],
+                  scale: [0.9, 1],
+                },
+                { duration: 0.8, type: "spring", bounce: 0.35 },
+              );
+            },
+            { amount: 0.3 },
+          );
+          c.addEventListener("mouseenter", () =>
+            animate(
+              c,
+              { scale: 1.06, rotate: 0, y: -8 },
+              { type: "spring", stiffness: 300, damping: 18 },
+            ),
+          );
+          c.addEventListener("mouseleave", () =>
+            animate(
+              c,
+              { scale: 1, rotate: r, y: 0 },
+              { type: "spring", stiffness: 300, damping: 18 },
+            ),
+          );
+        });
+      }
+    </script>
+  </body>
+</html>
